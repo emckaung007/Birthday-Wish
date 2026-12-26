@@ -1,4 +1,4 @@
-const PUBLIC_URL = "https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/";
+const PUBLIC_URL = "https://emckaung007.github.io/haru-birthday/";
 let lit=[false,false,false], cut=false;
 let audioCtx=null, musicTimer=null, musicOn=false;
 const $=id=>document.getElementById(id);
@@ -6,10 +6,86 @@ function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.
 function light(n){if(lit[n-1])return;lit[n-1]=true;$('f'+n).classList.add('lit');$('b'+n).classList.add('done');$('b'+n).textContent='✓ CANDLE '+n;$('b'+n).disabled=true;if(lit.every(Boolean)){$('cakeStatus').textContent='ကဲ အခုဖယောင်းတိုင်အားလုံး မီးလင်းနေပြီ။ ဆုတောင်းလေးတစ်ခုတောင်းပြီးမှ ကိတ်မုန့်ကို လှီးလိုက်နော်။ 💗';$('cutBtn').disabled=false;popHearts();}}
 function getAudio(){if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx;}
 
-// Original gentle music generated in-browser; no external song file needed.
-const notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,783.99,1046.5,880,783.99,659.25,587.33];
-function playNote(freq,start,duration,volume=.045){const ctx=getAudio(),osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(0,start);gain.gain.linearRampToValueAtTime(volume,start+.04);gain.gain.exponentialRampToValueAtTime(.001,start+duration);osc.connect(gain);gain.connect(ctx.destination);osc.start(start);osc.stop(start+duration+.03);}
-function toggleMusic(){if(musicOn){musicOn=false;clearInterval(musicTimer);$('musicBtn').textContent='♫ Music: OFF';return;}const ctx=getAudio();musicOn=true;$('musicBtn').textContent='♫ Music: ON';let i=0;const play=()=>{const now=ctx.currentTime;playNote(notes[i%notes.length],now,.48,.035);if(i%4===0)playNote(notes[(i+4)%notes.length]/2,now,.7,.018);i++;};play();musicTimer=setInterval(play,520);}
+/* ================= MUSIC =================
+   သီချင်းပြောင်းချင်ရင် mp3 ဖိုင်ကို music folder ထဲထည့်ပြီး
+   အောက်က SONG_FILE ကို ဖိုင်နာမည်အတိုင်း ပြင်ပါ။
+   mp3 မတွေ့ရင် အောက်က piano melody ကို အလိုအလျောက် ဖွင့်ပေးမယ်။
+*/
+const SONG_FILE = 'music/song.mp3';
+const song = new Audio(SONG_FILE);
+song.loop = true;
+song.preload = 'auto';
+let usingSynth = false;
+
+/* ---------- Built-in piano melody (fallback) ---------- */
+const melody = [
+  523.25, 659.25, 783.99, 659.25,
+  587.33, 659.25, 698.46, 783.99,
+  880.00, 783.99, 698.46, 659.25,
+  587.33, 523.25, 587.33, 523.25
+];
+const chords = [
+  [261.63, 329.63, 392.00], // C major
+  [220.00, 261.63, 329.63], // A minor
+  [174.61, 220.00, 261.63], // F major
+  [196.00, 246.94, 293.66]  // G major
+];
+function playPiano(freq, start, duration, volume = 0.035) {
+  const ctx = getAudio();
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(freq, start);
+  gain.gain.setValueAtTime(0.0001, start);
+  gain.gain.linearRampToValueAtTime(volume, start + 0.025);
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(start);
+  osc.stop(start + duration + 0.03);
+}
+let musicStep = 0;
+function playRomanticMelody() {
+  const ctx = getAudio();
+  const now = ctx.currentTime;
+  playPiano(melody[musicStep % melody.length], now, 0.48, 0.032);
+  if (musicStep % 4 === 0) {
+    const chord = chords[Math.floor(musicStep / 4) % chords.length];
+    chord.forEach((freq, index) => playPiano(freq, now + index * 0.045, 1.5, 0.012));
+    playPiano(chord[0] / 2, now, 1.4, 0.018);
+  }
+  musicStep++;
+}
+function startSynth() {
+  usingSynth = true;
+  musicStep = 0;
+  getAudio();
+  playRomanticMelody();
+  musicTimer = setInterval(playRomanticMelody, 420);
+}
+function stopSynth() {
+  clearInterval(musicTimer);
+  musicTimer = null;
+  usingSynth = false;
+}
+
+function toggleMusic() {
+  const btn = $('musicBtn');
+  if (musicOn) {
+    musicOn = false;
+    song.pause();
+    stopSynth();
+    btn.textContent = '♫ Music: OFF';
+    return;
+  }
+  musicOn = true;
+  btn.textContent = '♫ Music: ON';
+  song.play().catch(() => {
+    // mp3 မတွေ့ရင် / ဖွင့်မရရင် piano melody ကို ဖွင့်မယ်
+    if (musicOn && !usingSynth) startSynth();
+  });
+}
+/* ========================================== */
 
 function cutCake(){if(cut||!lit.every(Boolean))return;cut=true;$('cake').classList.add('cut');$('cakeStatus').textContent='Happy Birthday, Haru! 🎉';confetti();balloons();setTimeout(()=>showPage('p3'),1900);}
 function popHearts(){for(let i=0;i<18;i++){const e=document.createElement('span');e.className='float';e.textContent=['💗','✨','💕'][i%3];e.style.left=Math.random()*100+'vw';e.style.animationDuration=(3+Math.random()*3)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),6500);}}
