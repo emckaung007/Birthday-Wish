@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:wght@600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap');
+:root{--pink:#f28ab8;--deep:#7448a5;--purple:#a98be8;--ink:#704d87;--paper:#fffafd}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Quicksand,sans-serif;color:var(--ink);background:linear-gradient(135deg,#fff0f6,#f2eaff);overflow-x:hidden}
+button{font:inherit;border:0;cursor:pointer}.topbar{position:fixed;z-index:20;top:14px;right:16px;display:flex;gap:8px}
+.small-btn{background:#fff9;border:1px solid #efd9f0;border-radius:24px;padding:10px 14px;color:#80549c;font-weight:700;box-shadow:0 5px 16px #a77ab322}
+.page{display:none;min-height:100svh;padding:80px 18px 35px;align-items:center;justify-content:center;flex-direction:column;text-align:center;position:relative}
+.page.active{display:flex;animation:fade .7s ease}@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.eyebrow{font:11px 'DM Mono',monospace;letter-spacing:3px;color:#a17ab9;margin-bottom:15px}
+h1{font:700 clamp(36px,8vw,58px)/1.12 'Playfair Display',serif;color:#69449a;margin:0}
+.pink{color:#e56ba8}.sub{line-height:1.8;color:#987fa5;margin:16px 0}
+.card{width:min(450px,100%);background:#fffD;border-radius:24px;overflow:hidden;box-shadow:0 15px 45px #cba8db44;margin:24px 0;text-align:left}
+.cardhead{background:#f4a7c9;padding:13px 18px;color:white;font:11px 'DM Mono';letter-spacing:2px}
+.cardbody{padding:22px;display:flex;gap:16px;align-items:center}.kitty{width:100px;height:105px;display:grid;place-items:center;background:#fce4ef;border-radius:18px;font-size:60px;flex-shrink:0}
+.cardbody h3{font:11px 'DM Mono';letter-spacing:2px;color:#a48bc1}.cardbody p{line-height:1.7;font-weight:700;color:#89559d}
+.mainbtn{background:linear-gradient(120deg,#a36af0,#743be1);color:white;padding:14px 28px;border-radius:35px;font-weight:700;box-shadow:0 8px 20px #9c65db55;transition:.2s}
+.mainbtn:hover{transform:translateY(-3px)}.mainbtn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.footer{font-size:12px;color:#a38baa;margin-top:35px}
+.cakearea{position:relative;width:310px;height:260px;margin:25px auto 5px}
+.cake{position:absolute;width:260px;height:170px;bottom:12px;left:25px;cursor:pointer;transition:.6s}
+.layer{position:absolute;border-radius:12px;box-shadow:0 8px 12px #b18acb33}
+.bottom{width:100%;height:62px;bottom:0;background:#f17eae;border-top:12px solid #fff4f8}
+.middle{width:84%;height:55px;bottom:55px;left:8%;background:#a989e8;border-top:12px solid #f4eaff}
+.top{width:68%;height:48px;bottom:105px;left:16%;background:#f49bc2;border-top:12px solid #fff4f8}
+.candle{position:absolute;bottom:151px;width:12px;height:48px;border-radius:5px 5px 2px 2px;background:repeating-linear-gradient(135deg,#fff 0 5px,#d5a6f0 5px 9px);z-index:3}
+.c1{left:78px}.c2{left:124px}.c3{left:170px}
+.flame{position:absolute;width:13px;height:20px;left:0;top:-22px;background:#ffca49;border-radius:50%;transform:rotate(45deg);box-shadow:0 0 15px #ffb52b;animation:flicker .45s infinite alternate;display:none}
+.flame.lit{display:block}@keyframes flicker{to{transform:rotate(50deg) scale(1.12)}}
+.cake.cut{transform:rotate(-5deg) scale(.93)}.cake.cut:after{content:"🍰";position:absolute;font-size:65px;right:-20px;top:-65px;animation:pop .8s}
+@keyframes pop{from{opacity:0;transform:translateY(-25px)}to{opacity:1;transform:none}}
+.candlebuttons{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.candlebtn{padding:11px 15px;border-radius:25px;background:#f8dce9;color:#975c9e;font-weight:700;font-size:12px}
+.candlebtn:nth-child(2){background:#e9dcff}.candlebtn:nth-child(3){background:#ffedc7}.candlebtn.done{background:#d5f3df;color:#36895c}
+.status{font-size:13px;line-height:1.7;color:#987fa5;max-width:340px;min-height:24px}
+.letter{width:min(440px,100%);background:#fff;padding:30px 25px;border-radius:20px;box-shadow:0 15px 45px #cba8db44;line-height:2;margin:22px 0;color:#815b91}
+.letter h2{font:700 29px 'Playfair Display';color:#e76aa8}.letter p{font-size:14px;white-space:pre-line}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:min(720px,100%);margin:25px auto}
+.photo{background:white;padding:9px 9px 28px;border-radius:8px;box-shadow:0 8px 25px #9c70ae22;transform:rotate(-2deg);transition:.3s}
+.photo:nth-child(2){transform:rotate(2deg) translateY(12px)}.photo:nth-child(3){transform:rotate(-1deg)}
+.photo:hover{transform:translateY(-8px) rotate(0)}
+.photo img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#f9e3ef;display:block;border-radius:4px}
+.photo label{display:block;font:11px 'DM Mono';margin-top:9px;color:#9d7ca8;cursor:pointer}
+.photo input{display:none}
+.qrbox{padding:20px;background:white;border-radius:18px;box-shadow:0 10px 30px #a77ab322;margin:20px auto;width:min(320px,100%)}
+#qrcode{display:flex;justify-content:center;min-height:180px;align-items:center}
+.qrnote{font-size:12px;color:#9b83aa;line-height:1.7}
+.float{position:fixed;bottom:-50px;pointer-events:none;z-index:30;animation:floatup 5s linear forwards}
+@keyframes floatup{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+.confetti{position:fixed;top:-15px;width:9px;height:14px;z-index:30;pointer-events:none;animation:fall 4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.firework{position:fixed;z-index:29;pointer-events:none;font-size:24px;animation:burst 1.5s ease-out forwards}
+@keyframes burst{from{opacity:0;transform:scale(.2)}35%{opacity:1}to{opacity:0;transform:scale(2.5) translateY(-35px)}}
+@media(max-width:480px){.gallery{gap:7px}.photo{padding:6px 6px 20px}.photo label{font-size:9px}.cakearea{transform:scale(.9);margin-top:10px;margin-bottom:-5px}}
+
+/* iPhone / iOS Safari refinements */
+html { -webkit-text-size-adjust: 100%; }
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: contain;
+}
+.page {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: max(76px, calc(64px + env(safe-area-inset-top)));
+  padding-bottom: max(28px, calc(24px + env(safe-area-inset-bottom)));
+}
+button, .photo label {
+  min-height: 44px;
+  touch-action: manipulation;
+  -webkit-appearance: none;
+}
+.topbar {
+  top: max(12px, calc(8px + env(safe-area-inset-top)));
+  right: max(12px, calc(8px + env(safe-area-inset-right)));
+}
+.mainbtn { min-height: 48px; }
+.candlebtn { min-height: 44px; }
+.photo label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 2px;
+}
+@media (max-width: 430px) {
+  .page { padding-left: 14px; padding-right: 14px; }
+  .cardbody { gap: 12px; padding: 16px; }
+  .kitty { width: 82px; height: 90px; font-size: 52px; }
+  .cakearea { transform: scale(.88); transform-origin: top center; margin-bottom: -25px; }
+  .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .letter { padding: 25px 19px; }
+}
+@media (max-height: 700px) and (orientation: landscape) {
+  .page { padding-top: 65px; padding-bottom: 20px; }
+  .cakearea { transform: scale(.72); height: 205px; margin: 0 auto -25px; }
+  .footer { margin-top: 18px; }
+}
+
+
+/* Burmese poem styling */
+.mm{font-family:'Noto Sans Myanmar','Myanmar Text','Padauk',sans-serif}
+.letter p.mm{line-height:2.2;font-size:15px;text-align:center}
+.sub .mm,.sub.mm{line-height:2}
+
+/* photo caption */
+.photo .cap{font:11px 'DM Mono',monospace;margin:9px 0 0;color:#9d7ca8;text-align:center;letter-spacing:1px}
+@media(max-width:480px){.photo .cap{font-size:9px}}
