@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#fff0f6">
+<title>Birthday wish for Haru 💗</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar">
+  <button class="small-btn" id="musicBtn" onclick="toggleMusic()">♫ Music: OFF</button>
+</div>
+
+<section class="page active" id="p1">
+  <div class="eyebrow">✦ A LITTLE BIRTHDAY GIFT FOR YOU ✦</div>
+  <h1>Birthday<br><span class="pink"> HARU </span></h1>
+  <p class="sub">A sweet little surprise made<br>just for your special day.</p>
+  <div class="card">
+    <div class="cardhead">● ● ● &nbsp; BIRTHDAY-SURPRISE.EXE</div>
+    <div class="cardbody"><div class="kitty">🐱</div><div><h3>LITTLE MESSAGE</h3><p>Heyyy, Haru! It's your birthday! I wanted to make a little something just for you. I hope it brings a smile to your face. 🎂</p></div></div>
+  </div>
+  <button class="mainbtn" onclick="showPage('p2')">✨ Let's Celebrate →</button>
+  <div class="footer">Made with love (and a little courage) 💕</div>
+</section>
+
+<section class="page" id="p2">
+  <div class="eyebrow">CAKE CEREMONY</div>
+  <h1>Make a wish,<br><span class="pink">Haru!</span></h1>
+  <p class="sub">ဖယောင်းတိုင်လေးတွေ ထွန်းပြီး ဆုတောင်းလေးတစ်ခု ပြုပြီးမှ<br>ကိတ်မုန့်လေး ကိုလှီးလိုက်နော်...</p>
+  <div class="cakearea">
+    <div class="cake" id="cake" onclick="cutCake()">
+      <div class="candle c1"><div class="flame" id="f1"></div></div>
+      <div class="candle c2"><div class="flame" id="f2"></div></div>
+      <div class="candle c3"><div class="flame" id="f3"></div></div>
+      <div class="layer top"></div><div class="layer middle"></div><div class="layer bottom"></div>
+    </div>
+  </div>
+  <div class="candlebuttons">
+    <button class="candlebtn" id="b1" onclick="light(1)">🕯 CANDLE 1</button>
+    <button class="candlebtn" id="b2" onclick="light(2)">🕯 CANDLE 2</button>
+    <button class="candlebtn" id="b3" onclick="light(3)">🕯 CANDLE 3</button>
+  </div>
+  <p class="status" id="cakeStatus">ဖယောင်းတိုင် သုံးတိုင်လုံးကို အရင်ဆုံး မီးညှိလိုက်ပါခင်ဗျာ။ </p>
+  <button class="mainbtn" id="cutBtn" onclick="cutCake()" disabled>🍰 Cut the cake</button>
+  <div class="footer">Made with love (and a little courage) 💕</div>
+</section>
+
+<section class="page" id="p3">
+  <div class="eyebrow">A LITTLE CELEBRATION</div>
+  <h1>HAPPY BIRTHDAY,<br><span class="pink">HARU! 🎉</span></h1>
+  <p class="sub">Make a wish. You deserve all the lovely things. 💗</p>
+  <div style="font-size:75px;margin:10px">🎈🎂🎈</div>
+  <button class="mainbtn" onclick="showPage('p4')">📸 A few memories →</button>
+  <div class="footer">The world is a little brighter with your smile ✨ <br> ‌ဟော...ကမ္ဘာကြီးတစ်ခုလုံးလင်းထိန်သွားပြီ 🫣</div>
+</section>
+
+<section class="page" id="p4">
+  <div class="eyebrow">LITTLE MOMENTS, BIG SMILES</div>
+  <h1>Haru's <span class="pink">Gallery 📸</span></h1>
+  <p class="sub">A few little moments that make me smile. 💗</p>
+  <div class="gallery">
+    <div class="photo"><img src="img/photo1.jpg" alt="Haru photo 1" onerror="this.onerror=null;this.src='https://placehold.co/400x520/fce4ef/9a6aa8?text=Photo+1'"><p class="cap">Birthday Photo</p></div>
+    <div class="photo"><img src="img/photo2.jpg" alt="Haru photo 2" onerror="this.onerror=null;this.src='https://placehold.co/400x520/eee4ff/9a6aa8?text=Photo+2'"><p class="cap">Gorgeous Smile</p></div>
+    <div class="photo"><img src="img/photo3.jpg" alt="Haru photo 3" onerror="this.onerror=null;this.src='https://placehold.co/400x520/ffe9d8/9a6aa8?text=Photo+3'"><p class="cap">Simply Adorable</p></div>
+  </div>
+  <button class="mainbtn" onclick="showPage('p5')">💌 One last thing →</button>
+</section>
+
+<section class="page" id="p5">
+  <div class="eyebrow">A LITTLE WISH FOR YOU</div>
+  <h1>Dear <span class="pink">Haru 💗</span></h1>
+  <div class="letter" id="wish">
+    <h2>Happy Birthday! Haru🎂</h2>
+    <p class="mm">ဒီနေ့ဟာ Haruရဲ့ မွေးနေ့လေးမှာပျော်ရွှင်ပါစေ
+နေခြည်နုနုလေးတွေလည်း
+Haru ကို ပြုံးပြဖို့ ရောက်လာကြပြီ
+
+Haruပြုံးလိုက်တိုင်း
+ကမ္ဘာကြီးတစ်ခုလုံး
+ပိုလင်းလက်သွားသလိုပဲ
+
+Haruရဲ့ နေ့ရက်တွေ ပျော်ရွှင်မှုနဲ့ ပြည့်ပါစေ
+Haruရဲ့ အိပ်မက်လေးတွေ အကောင်အထည်ပေါ်ပါစေ
+Haruရဲ့ မျက်ဝန်းလေးမှာ အပြုံးတွေ အမြဲရှိနေပါစေ
+
+မွေးနေ့လေးမှာ ချစ်ရတဲ့သူတွေနဲ့ ပျော်ရွှင်ပါစေနော်... 🎈✨
+
+<b>From someone who wishes you happiness!! </b></p>
+  </div>
+  <p class="sub"><span class="mm">P.S.  Happy Birthday 🎂<br>May your birthday be filled with smiles. ☺️</span></p>
+  <button class="mainbtn" onclick="showPage('p6');makeQR()">🔗 Make a QR code →</button>
+  <div class="footer">Made with love (and a little courage) 💕</div>
+</section>
+
+<section class="page" id="p6">
+  <div class="eyebrow">A LITTLE LINK TO A BIG SMILE</div>
+  <h1>Your Birthday<br><span class="pink">QR Code 💌</span></h1>
+  <p class="sub">After publishing this page, this QR code can open it on a phone.</p>
+  <div class="qrbox"><div id="qrcode"><span class="qrnote">Publish the website first, then replace the page URL in the code to generate your QR.</span></div></div>
+  <p class="qrnote">The QR code uses the website address set in <b>PUBLIC_URL</b>.</p>
+  <button class="mainbtn" onclick="showPage('p1')">↺ Replay surprise</button>
+  <div class="footer">A little surprise, just for Haru 💗</div>
+</section>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
